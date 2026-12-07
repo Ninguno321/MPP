@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <assert.h>
+#include <limits.h>
 
 // CUDA runtime
 #include <cuda_runtime.h>
@@ -25,7 +26,7 @@ const int const_h[CT_MEM_SIZE] = {1, 2, 3, 4, 5, 6, 7, 8};
 int main(int argc, char *argv[])
 {
     int dim_grid_x, dim_grid_y;		// grid  dimensions
-    int dim_block_x, dim_block_y;	// block dimensions
+    int dim_block_x, dim_block_y, dim_block_z;	// block dimensions
 	
     int *gid_h = NULL; // host data
     int *gid_d = NULL; // device data
@@ -42,11 +43,32 @@ int main(int argc, char *argv[])
     dim_block_x = getCmdLineArgumentInt(argc, (const char **) argv, (const char *) "bsx");
     dim_block_y = getCmdLineArgumentInt(argc, (const char **) argv, (const char *) "bsy");
 
-    nPos = dim_grid_x * dim_grid_y * dim_block_x * dim_block_y;
+    dim_block_z = checkCmdLineFlag(argc, (const char **) argv, "bsz")
+        ? getCmdLineArgumentInt(argc, (const char **) argv, "bsz") : 1;
+    if (dim_grid_x < 1 || dim_grid_y < 1 || dim_block_x < 1 || dim_block_y < 1 || dim_block_z < 1) {
+        fprintf(stderr, "Grid and block dimensions must be positive.\n");
+        return EXIT_FAILURE;
+    }
+    cudaDeviceProp prop;
+    checkCudaErrors(cudaGetDeviceProperties(&prop, 0));
+    if (dim_grid_x > prop.maxGridSize[0] || dim_grid_y > prop.maxGridSize[1] ||
+        dim_block_x > prop.maxThreadsDim[0] || dim_block_y > prop.maxThreadsDim[1] ||
+        dim_block_z > prop.maxThreadsDim[2] ||
+        (long long)dim_block_x * dim_block_y * dim_block_z > prop.maxThreadsPerBlock) {
+        fprintf(stderr, "Launch exceeds device limits.\n");
+        return EXIT_FAILURE;
+    }
+    int block_size = dim_block_x * dim_block_y * dim_block_z;
+    if ((long long)dim_grid_x * dim_grid_y > (INT_MAX - CT_MEM_SIZE) / block_size) {
+        fprintf(stderr, "Problem too large for int indices and results.\n");
+        return EXIT_FAILURE;
+    }
+    nPos = (long)dim_grid_x * dim_grid_y * block_size;
     nBytes = nPos * sizeof(int);
 
     // allocate host memory
     gid_h = (int *) malloc(nBytes);
+    if (!gid_h) return EXIT_FAILURE;
     bzero(gid_h, nBytes);
 
 	// Set the GPU to use
@@ -71,20 +93,21 @@ int main(int argc, char *argv[])
 
     // setup execution parameters
     dim3 grid(dim_grid_x, dim_grid_y);
-    dim3 block(dim_block_x, dim_block_y);
+    dim3 block(dim_block_x, dim_block_y, dim_block_z);
 
     // execute the kernel
-    shared_mem_size = block.x * block.y * sizeof(int);
+    shared_mem_size = block.x * block.y * block.z * sizeof(int);
     assert(shared_mem_size <= SH_MEM_SIZE);
 	
     printf("Running configuration: \t %ld threads\n\t\t\t grid of %d x %d\n"
-           "\t\t\t blocks of %d x %d threads (%d threads with %lu bytes of shared memory per block)\n", 
-           nPos, dim_grid_x, dim_grid_y, dim_block_x, dim_block_y, dim_block_x * dim_block_y, shared_mem_size);
+           "\t\t\t blocks of %d x %d x %d threads (%d threads with %lu bytes of shared memory per block)\n",
+           nPos, dim_grid_x, dim_grid_y, dim_block_x, dim_block_y, dim_block_z, block_size, shared_mem_size);
     
     foo<<<grid, block, shared_mem_size>>>(gid_d);
 
     // wait for thread completion
-    cudaDeviceSynchronize();
+    checkCudaErrors(cudaGetLastError());
+    checkCudaErrors(cudaDeviceSynchronize());
 
     // get results back from device memory
     checkCudaErrors(cudaMemcpy(gid_h, gid_d, nBytes, cudaMemcpyDeviceToHost));
@@ -97,7 +120,10 @@ int main(int argc, char *argv[])
     
     // check results
     for(int i = 0; i < nPos; i++) {
-        assert(gid_h[i] += (i + const_h[i % CT_MEM_SIZE]));
+        if (gid_h[i] != i + const_h[i % CT_MEM_SIZE]) {
+            fprintf(stderr, "Incorrect result at index %d\n", i);
+            return EXIT_FAILURE;
+        }
 	}
 	
     // destroy events

@@ -1,14 +1,3 @@
-% =====================================================================
-% P4 - CUESTIONES 2 Y 4 (parte de Abdellah)
-% Pegar cada bloque debajo del enunciado de su cuestión en la memoria.
-% Las gráficas (c2_paginable.png, c2_fijada.png, c4_tiempos.png) y las tablas
-% (c2_tabla.tex, c4_tabla.tex) las genera procesar_resultados.py: hay que copiarlas
-% junto al .tex de la memoria.
-% Lo marcado con "% >>> DATO" depende de las medidas: revisarlo con los datos reales.
-% =====================================================================
-
-% ------------------------------- CUESTIÓN 2 -------------------------------
-
 El programa \texttt{bandwidthTest} copia un bloque de memoria 10 veces seguidas y calcula el ancho de banda a partir del tiempo total. Se ha ejecutado en modo \texttt{range}, con bloques de 1 KB a 64 MB en saltos de 512 KB, para los tres tipos de transferencia:
 
 \begin{itemize}
@@ -17,10 +6,12 @@ El programa \texttt{bandwidthTest} copia un bloque de memoria 10 veces seguidas 
     \item \textbf{GPU $\rightarrow$ host} (\texttt{--dtoh}): de la memoria de la gráfica a la RAM.
 \end{itemize}
 
-Cada tipo se ha medido con memoria paginable (\texttt{--memory=pageable}, la que da un \texttt{malloc} normal) y con memoria fijada (\texttt{--memory=pinned}). Las ejecuciones se han lanzado con el script \texttt{experimentos\_c2\_c4.sh}, y las gráficas y la tabla se han generado con \texttt{procesar\_resultados.py}. El eje vertical de las gráficas está en escala logarítmica, porque las copias dentro de la GPU son unas diez veces más rápidas que las que pasan por el bus PCIe y, con escala normal, las otras dos series quedarían aplastadas abajo.
+Cada tipo se ha medido con memoria paginable (\texttt{--memory=pageable}, la que da un \texttt{malloc} normal) y con memoria fijada (\texttt{--memory=pinned}). Las ejecuciones se han lanzado con el script \texttt{experimentos\_c2\_c4.sh}, y las gráficas y la tabla se han generado con \texttt{procesar\_resultados.py}. El eje vertical de las gráficas está en escala logarítmica, porque las copias dentro de la GPU son entre 19 y 33 veces más rápidas que las que pasan por el bus PCIe y, con escala normal, las otras dos series se distinguirían con dificultad.
+
+El rango empieza en 1024 bytes. Tras 127 incrementos de 512 KiB se llega a 66\,585\,600 bytes, algo menos de 64 MiB. Para medir el extremo exacto repetimos el experimento con el inicio y el fin del rango fijados en 64 MiB. La media aritmética da el mismo peso a cada uno de los 129 tamaños. Conservamos las unidades del guion: el eje horizontal divide los bytes por $2^{20}$ y el vertical divide por 1024 el valor que imprime el ejemplo en MB/s. Para la copia interna, el programa cuenta tanto los bytes leídos como los escritos.
 
 \medskip
-\noindent\textbf{a) Memoria paginable}\par
+\subsubsection*{a) Memoria paginable}
 \smallskip
 
 \begin{figure}[htbp]
@@ -30,13 +21,12 @@ Cada tipo se ha medido con memoria paginable (\texttt{--memory=pageable}, la que
     \label{fig:c2_paginable}
 \end{figure}
 
-% >>> DATO: revisar los valores aproximados con la gráfica y la tabla reales
-En los tres tipos de transferencia el ancho de banda es muy bajo con bloques pequeños y sube rápidamente hasta estabilizarse a partir de unos pocos MB (Figura~\ref{fig:c2_paginable}). Esto pasa porque cada copia tiene un coste fijo, el de preparar la transferencia y lanzar la orden a la GPU, que no depende del tamaño. Con 1 KB ese coste es casi todo el tiempo, y con bloques grandes se reparte entre muchos más bytes y deja de notarse.
+Con memoria paginable, la copia de host a GPU da solo 10 MB/s con 1 KiB. Al pasar al tamaño siguiente (525\,312 bytes), alcanza 2577,9 MB/s. El coste fijo de iniciar cada copia pesa más cuando se transfieren pocos bytes. Para tamaños mayores siguen apareciendo oscilaciones (Figura~\ref{fig:c2_paginable}).
 
-Las copias entre el ordenador y la GPU, en los dos sentidos, se quedan en unos X GB/s, porque tienen que pasar por el bus PCIe, que es el cuello de botella. Las copias dentro de la GPU llegan a unos X GB/s, mucho más, porque no salen de la memoria de la gráfica, que es mucho más rápida que el bus.
+Las medias de todo el barrido son 3,80 GB/s de host a GPU y 3,55 GB/s en sentido inverso. La copia interna alcanza 115,86 GB/s. En este último caso los datos ya residen en la memoria de la gráfica y se evita el recorrido por PCIe.
 
 \medskip
-\noindent\textbf{b) Memoria fijada (pinned)}\par
+\subsubsection*{b) Memoria fijada (pinned)}
 \smallskip
 
 \begin{figure}[htbp]
@@ -46,30 +36,30 @@ Las copias entre el ordenador y la GPU, en los dos sentidos, se quedan en unos X
     \label{fig:c2_fijada}
 \end{figure}
 
-\input{c2_tabla.tex}
+\input{../resultados/c2_tabla.tex}
 
-% >>> DATO: revisar los porcentajes y valores con la tabla real
-Con memoria fijada, las copias entre el ordenador y la GPU son bastante más rápidas: un X\,\% más en host $\rightarrow$ GPU y un X\,\% más en GPU $\rightarrow$ host (Tabla~\ref{tab:c2_resumen}). La copia dentro de la GPU, en cambio, da prácticamente lo mismo con los dos tipos de memoria. La explicación está en cómo se hace cada copia:
+Con memoria fijada, las copias entre el ordenador y la GPU son bastante más rápidas: un 62\,\% más en host $\rightarrow$ GPU y un 73\,\% más en GPU $\rightarrow$ host (Tabla~\ref{tab:c2_resumen}). La copia dentro de la GPU, en cambio, pasa de 115,86 a 116,22 GB/s, una diferencia de solo el 0,31\,\%. La explicación está en cómo se hace cada copia:
 
 \begin{itemize}
-    \item \textbf{Memoria paginable.} El sistema operativo puede mover sus páginas de sitio o pasarlas a disco en cualquier momento, así que la GPU no puede leerla ni escribirla directamente con DMA (acceso directo a memoria), porque los datos podrían no estar donde esperaba. Por eso el driver de CUDA hace la copia en dos pasos: primero copia los datos con la CPU a un buffer interno de memoria fijada, y luego la GPU los transfiere desde ahí. Esa copia extra por la CPU es la que hace que vaya más lenta.
-    \item \textbf{Memoria fijada.} Se reserva con \texttt{cudaMallocHost} y el sistema operativo se compromete a no moverla, así que la GPU puede copiar directamente desde ella con DMA, sin el paso intermedio. Además, \texttt{bandwidthTest} usa \texttt{cudaMemcpyAsync} con este tipo de memoria, de modo que las 10 copias se encadenan sin que la CPU tenga que esperar entre una y otra.
+    \item \textbf{Memoria paginable.} El sistema operativo puede mover sus páginas de sitio o pasarlas a disco en cualquier momento, así que la GPU no puede leerla ni escribirla directamente con DMA (acceso directo a memoria), porque los datos podrían no estar donde esperaba. Por eso el driver de CUDA hace la copia en dos pasos: en una transferencia a la GPU puede pasar los datos por un búfer interno fijado antes de enviarlos. En el sentido inverso se invierte el orden. Esa copia extra por la CPU es la que hace que vaya más lenta.
+    \item \textbf{Memoria fijada.} Se reserva con \texttt{cudaHostAlloc} y el sistema operativo se compromete a no moverla, así que la GPU puede copiar directamente desde ella con DMA, sin el paso intermedio. Además, \texttt{bandwidthTest} usa \texttt{cudaMemcpyAsync} con este tipo de memoria, de modo que las 10 copias se encadenan sin que la CPU tenga que esperar entre una y otra.
     \item \textbf{GPU $\rightarrow$ GPU.} Esta copia no toca la memoria del ordenador, así que el tipo de memoria del host no influye: en los dos casos se mide la velocidad de la memoria de la gráfica. Por eso las dos series de GPU $\rightarrow$ GPU son casi iguales.
 \end{itemize}
 
 La memoria fijada no es gratis: reservarla cuesta más que un \texttt{malloc} y es memoria que el sistema operativo ya no puede usar para otras cosas. Por eso conviene usarla para los buffers que se transfieren muchas veces, no para todo.
 
 
-% ------------------------------- CUESTIÓN 4 -------------------------------
+\input{cuestion3}
+\clearpage
+\section{Cuestión 4. Suma de vectores}
 
 \medskip
 \noindent\textbf{a) Tiempos de ejecución}\par
 \smallskip
 
-% >>> DATO: tamaños y hilos usados
 Se ha ejecutado \texttt{vectorAdd} con vectores de 100\,000, 1\,000\,000, 10\,000\,000 y 50\,000\,000 elementos y con 16, 32, 48, 64, 100, 128, 256, 512 y 1024 hilos por bloque, 3 veces cada configuración. Los valores de 48 y 100 se han añadido porque no son múltiplos de 32, para el apartado d). El tiempo que mide el programa incluye las dos copias de los vectores de entrada a la GPU, el kernel y la copia del resultado de vuelta.
 
-\input{c4_tabla.tex}
+{\setlength{\tabcolsep}{3.7pt}\input{../resultados/c4_tabla.tex}}
 
 \begin{figure}[htbp]
     \centering
@@ -78,8 +68,11 @@ Se ha ejecutado \texttt{vectorAdd} con vectores de 100\,000, 1\,000\,000, 10\,00
     \label{fig:c4_tiempos}
 \end{figure}
 
-% >>> DATO: redactar el análisis con los datos reales (pásale a Claude la tabla)
-[ANÁLISIS PENDIENTE DE LOS DATOS]
+Con 100\,000 elementos, 128 hilos por bloque dan la menor media (4,403 ms), muy cerca de los 4,429 ms con 1024. El pico con 32 hilos merece atención. Las tres ejecuciones tardan 4,809, 3,120 y 21,590 ms. Conservamos las tres, como en el resto de la tabla. Atribuir ese pico a la planificación de los warps sería arriesgado.
+
+Con un millón de elementos el mínimo aparece con 512 hilos (7,365 ms), frente a los 8,699 ms con 100. Con diez millones, 48 hilos dan 38,166 ms y 1024 dan 38,393 ms. Apenas los separa un 0,6\,\%. Con cincuenta millones, 64 hilos dan 168,302 ms y 16 hilos dan 228,568 ms, un 35,8\,\% más que el mínimo. La Figura~\ref{fig:c4_tiempos} muestra que el mejor tamaño de bloque cambia al variar la longitud del vector.
+
+Para sumar dos vectores de $N$ elementos se transfieren $12N$ bytes entre RAM y GPU: dos entradas y una salida de cuatro bytes por elemento. Con cincuenta millones son 600 MB por ejecución. Como el cronómetro incluye esas copias, estas medidas permiten elegir una configuración para el programa completo. Para cuantificar cuánto tarda solo la suma habría que colocar los eventos alrededor del lanzamiento del kernel.
 
 \medskip
 \noindent\textbf{b) Cómo se suman los vectores}\par
@@ -121,10 +114,10 @@ Si el número de elementos no es múltiplo del tamaño del bloque, sobran hilos 
 Por tanto, cuando el tamaño no es múltiplo del bloque, el resultado sigue siendo correcto, a cambio de lanzar unos pocos hilos que no trabajan. Como mucho sobran \texttt{threadsPerBlock - 1} hilos, que es despreciable frente a vectores de miles o millones de elementos.
 
 \medskip
-\noindent\textbf{d) Warps y rendimiento}\par
+\subsubsection*{d) Warps y rendimiento}
 \smallskip
 
-En una GPU de NVIDIA los hilos no se ejecutan de uno en uno. Dentro de cada bloque se agrupan en \textbf{warps} de 32 hilos consecutivos (hilos 0--31, 32--63, etc.), y el warp es la unidad que planifica el hardware: cada instrucción se lanza para el warp entero y los 32 hilos la ejecutan a la vez, cada uno con sus datos. NVIDIA llama a este modelo SIMT (\textit{Single Instruction, Multiple Threads}) \cite{cudaguide, micikevicius}.
+En una GPU de NVIDIA los hilos no se ejecutan de uno en uno. Dentro de cada bloque se agrupan en \textbf{warps} de 32 hilos consecutivos (hilos 0--31, 32--63, etc.), y el warp es la unidad que planifica el hardware: los hilos activos ejecutan una instrucción común, cada uno con sus datos. NVIDIA llama a este modelo SIMT (\textit{Single Instruction, Multiple Threads}) \cite{cudaguide, micikevicius}.
 
 \textbf{Bloques que no son múltiplo del warp.} El hardware siempre reparte un bloque en un número entero de warps, y un warp nunca se reparte entre dos bloques \cite{micikevicius}. Si el bloque no es múltiplo de 32, el último warp va incompleto: sus huecos son hilos inactivos que ocupan sitio en el warp pero no hacen nada. Por ejemplo:
 
@@ -136,23 +129,23 @@ En una GPU de NVIDIA los hilos no se ejecutan de uno en uno. Dentro de cada bloq
 
 Esos huecos ocupan unidades de ejecución y plazas de warp en el multiprocesador (SM) igual que un hilo de verdad, así que con el mismo hardware se hace menos trabajo útil.
 
-% >>> DATO: comprobar con la tabla real si 48 y 100 salen peor que 32/64 y 128
 \textbf{Otras causas relacionadas con la planificación del hardware:}
 
 \begin{itemize}
-    \item \textbf{Ocupación del SM.} Cada SM tiene un límite de bloques y de hilos que puede tener activos a la vez. Por ejemplo, en la arquitectura Turing de la GTX 1660 son como mucho 16 bloques y 1024 hilos por SM. Con bloques muy pequeños se llega antes al límite de bloques que al de hilos: con 16 hilos por bloque, un SM solo puede tener $16 \cdot 16 = 256$ hilos activos, una cuarta parte de lo que admite. Con pocos warps activos, el SM no tiene con qué cambiar cuando un warp se queda esperando un dato de memoria, y la GPU pasa más tiempo parada.
-    \item \textbf{Divergencia dentro del warp.} Si los hilos de un mismo warp siguen caminos distintos en un \texttt{if/else}, el warp ejecuta primero un camino con unos hilos y después el otro con los demás, en lugar de los dos a la vez \cite{cudaguide, cornell}. En \texttt{vectorAdd} solo pasa en el último warp del último bloque, por el \texttt{if (tid < numElements)}, así que apenas se nota.
+    \item \textbf{Ocupación del SM.} Cada SM tiene un límite de bloques y de hilos que puede tener activos a la vez. Por ejemplo, en la arquitectura Turing de la GTX 1650 son como mucho 16 bloques y 1024 hilos por SM \cite{turing}. Con bloques muy pequeños se llega antes al límite de bloques que al de hilos: con 16 hilos por bloque, un SM solo puede tener $16 \cdot 16 = 256$ hilos activos, una cuarta parte de lo que admite. Con pocos warps activos, el SM no tiene con qué cambiar cuando un warp se queda esperando un dato de memoria, y la GPU pasa más tiempo parada.
+    \item \textbf{Divergencia dentro del warp.} Si los hilos de un mismo warp siguen caminos distintos en un \texttt{if/else}, el warp ejecuta primero un camino con unos hilos y después el otro con los demás, en lugar de los dos a la vez \cite{cudaguide, cornell}. En \texttt{vectorAdd} solo puede ocurrir en el warp que contiene el último elemento válido, por el \texttt{if (tid < numElements)}, así que apenas se nota.
     \item \textbf{Acceso a memoria.} Cuando los 32 hilos de un warp leen posiciones consecutivas, el hardware junta sus lecturas en muy pocas transacciones de memoria (accesos coalescentes). En \texttt{vectorAdd} el hilo \texttt{tid} lee la posición \texttt{tid}, así que los accesos son consecutivos y eficientes. Si los hilos leyeran posiciones salteadas, harían falta muchas más transacciones.
     \item \textbf{Pocos bloques para la GPU.} Si el grid tiene menos bloques que SMs, o pocos bloques por SM, una parte de la GPU se queda sin trabajo. Con bloques muy grandes (1024 hilos) también puede pasar que, al final, unos SM terminen y esperen a que otros acaben su último bloque.
-    \item \textbf{Recursos por bloque.} Los registros y la memoria compartida que usa cada bloque también limitan cuántos bloques caben a la vez en un SM. En \texttt{vectorAdd} el kernel es tan simple que esto no influye.
+    \item \textbf{Recursos por bloque.} Los registros y la memoria compartida que usa cada bloque también limitan cuántos bloques caben a la vez en un SM. En \texttt{vectorAdd} el kernel no reserva memoria compartida y no se ha medido la ocupación que permiten los registros.
 \end{itemize}
 
-En resumen, conviene que el número de hilos por bloque sea múltiplo de 32 y lo bastante grande para que cada SM tenga muchos warps activos (en la práctica, 128 o 256 hilos suelen ir bien), pero no tan grande que queden pocos bloques para repartir entre los SM.
+En la serie de diez millones, 48 hilos dan el menor tiempo total a pesar del warp parcialmente ocupado. El tiempo de las copias y la variación entre repeticiones limitan lo que podemos atribuir al tamaño del bloque.
 
-% ------------------------------- BIBLIOGRAFÍA -------------------------------
-% (si la memoria no tiene bibliografía, poner \begin{thebibliography} al final del documento)
+\input{conclusiones}
+
 \begin{thebibliography}{9}
 \bibitem{cudaguide} NVIDIA. \textit{CUDA C++ Programming Guide}, apartado ``Programming Model'' (bloques, warps y SIMT). \url{https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html}
 \bibitem{micikevicius} P. Micikevicius (NVIDIA). \textit{Performance Optimization: Programming Guidelines and GPU Architecture Reasons Behind Them}. GTC 2013. \url{https://www.cs.emory.edu/~cheung/Courses/355/Syllabus/94-CUDA/DOCS/S3466-Programming-Guidelines-GPU-Architecture.pdf}
 \bibitem{cornell} Cornell Virtual Workshop. \textit{GPU Architecture: SIMT and Warps}. \url{https://cvw.cac.cornell.edu/gpu-architecture/gpu-characteristics/simt_warp}
+\bibitem{turing} NVIDIA. \textit{Turing Tuning Guide}, apartado sobre ocupación. \url{https://docs.nvidia.com/cuda/turing-tuning-guide/index.html}
 \end{thebibliography}

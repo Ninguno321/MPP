@@ -9,10 +9,10 @@ __global__ void foo(int *gid_d)
     extern __shared__ int shared_mem[];
 
 	// size of the block
-    int blockSize = blockDim.x * blockDim.y;
+    int blockSize = blockDim.x * blockDim.y * blockDim.z;
 
     // global thread ID in thread block
-    int tidb = (blockDim.x * threadIdx.y + threadIdx.x);
+    int tidb = threadIdx.x + blockDim.x * (threadIdx.y + blockDim.y * threadIdx.z);
 
     // global thread ID in grid
     int tidg = (blockIdx.y * gridDim.x * blockSize + blockIdx.x * blockSize + tidb);

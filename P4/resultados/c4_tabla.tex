@@ -1,0 +1,17 @@
+% >>> DATO: generada por procesar_resultados.py
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{r|ccccccccc}
+\toprule
+\textbf{nelem \textbackslash{} tpb} & \textbf{16} & \textbf{32} & \textbf{48} & \textbf{64} & \textbf{100} & \textbf{128} & \textbf{256} & \textbf{512} & \textbf{1024} \\
+\midrule
+100.000 & 4.947 & 9.840 & 6.175 & 5.056 & 5.441 & \textbf{4.403} & 4.883 & 4.524 & 4.429 \\
+1.000.000 & 8.326 & 8.603 & 8.025 & 8.346 & 8.699 & 8.233 & 8.227 & \textbf{7.365} & 7.960 \\
+10.000.000 & 50.330 & 42.628 & \textbf{38.166} & 46.816 & 41.174 & 40.305 & 42.540 & 42.700 & 38.393 \\
+50.000.000 & 228.568 & 187.520 & 196.107 & \textbf{168.302} & 198.049 & 186.752 & 211.606 & 188.753 & 198.418 \\
+\bottomrule
+\end{tabular}
+\caption{Tiempo de ejecución de vectorAdd (ms) según el número de elementos (filas) y de hilos por bloque (columnas). En negrita, el menor tiempo de cada fila.}
+\label{tab:c4_tiempos}
+\end{table}

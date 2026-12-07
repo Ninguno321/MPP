@@ -1,0 +1,11 @@
+\section{Cuestión 5. Conclusiones y valoración personal}
+La mayor diferencia de rendimiento de la práctica aparece al cambiar el recorrido de los datos. En la GTX 1650 las copias internas superan los 115 GB/s de media. Entre RAM y GPU se alcanzan algo más de 6 GB/s con memoria fijada. Para una operación tan sencilla como la suma, merece la pena pensar primero dónde están los vectores: con cincuenta millones de elementos el programa mueve 600 MB por PCIe para realizar una sola suma por posición. Si varias operaciones usaran los mismos vectores, mantenerlos en la GPU permitiría repartir el coste de las copias entre todas ellas.
+
+En \texttt{cudaTemplate} nos ha resultado especialmente ilustrativo seguir a un hilo desde sus coordenadas hasta el entero que escribe. Así se entiende tanto por qué sobra cada barrera como por qué es necesario multiplicar por la profundidad al reservar la memoria. El error de la comprobación original también nos ha servido de ejemplo: para probar la versión 3D había que calcular de antemano qué valor debía aparecer en cada posición.
+
+De \texttt{vectorAdd} nos quedamos con una observación que a primera vista parece extraña: con diez millones de elementos, los bloques de 48 hilos consiguen la menor media a pesar de dejar medio warp vacío. El tiempo incluye tres transferencias y el lanzamiento. Entender qué mide el cronómetro nos ha parecido tan importante como entender qué instrucciones ejecuta cada hilo.
+
+\section{Coordinación, reparto del trabajo y tiempo dedicado}
+Hemos trabajado sobre un repositorio común. Abdellah se centró en el código, la preparación de los experimentos y el primer desarrollo de las cuestiones 2 y 4. Andrey se encargó de las ejecuciones en la GTX 1650, la comprobación de las salidas y la integración de resultados, figuras y conclusiones en la memoria. El guion compartido permitió mantener los mismos tamaños y repeticiones al pasar de la preparación de las pruebas a las medidas definitivas.
+
+Estimamos una dedicación conjunta de unas 10 horas entre preparación del código y los experimentos, ejecución, análisis y redacción. Es una estimación del esfuerzo del grupo, sin registro individual de horas.

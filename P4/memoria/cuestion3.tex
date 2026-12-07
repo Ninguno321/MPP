@@ -1,0 +1,67 @@
+\clearpage
+\section{Cuestión 3. Organización de los hilos en cudaTemplate}
+\textbf{a) Operación del kernel y medidas con el programa original.}
+Cada hilo transforma un entero. Primero obtiene su posición dentro del bloque contando las posiciones de cada fila. Después suma el desplazamiento de su bloque en el grid para localizar el entero en memoria global. Copia ese entero a su posición en memoria compartida, le suma el índice global y uno de los ocho valores de memoria constante y escribe el resultado en su posición original. Como el vector se inicializa a cero y la tabla constante contiene del 1 al 8, en la posición $i$ esperamos $i+1+(i\bmod 8)$. Por ejemplo, las posiciones 0, 7 y 8 deben contener 1, 15 y 9.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{rrrrr}\toprule
+Grid & Bloque & Hilos totales & Compartida (bytes/bloque) & Media (ms)\\\midrule
+$4\times4$ & $2\times2$ & 64 & 16 & 0,226\\
+$8\times8$ & $2\times2$ & 256 & 16 & 0,252\\
+$8\times8$ & $4\times4$ & 1024 & 64 & 0,211\\
+$16\times16$ & $2\times2$ & 1024 & 16 & 0,202\\
+$16\times16$ & $4\times4$ & 4096 & 64 & 0,191\\
+$16\times16$ & $8\times8$ & 16\,384 & 256 & 0,318\\
+$32\times32$ & $2\times2$ & 4096 & 16 & 0,202\\
+$32\times32$ & $4\times4$ & 16\,384 & 64 & 0,229\\
+$32\times32$ & $8\times8$ & 65\,536 & 256 & 0,271\\
+$32\times32$ & $16\times16$ & 262\,144 & 1024 & 0,620\\\bottomrule
+\end{tabular}\caption{Tres ejecuciones por configuración del Makefile original. El intervalo medido incluye el lanzamiento, la sincronización y la copia del resultado al host.}\label{tab:2d}\end{table}
+
+Con 1024 enteros, repartirlos en 64 bloques de 16 hilos o en 256 bloques de 4 da tiempos próximos (0,211 y 0,202 ms). Con 16\,384 enteros, el grid de $32\times32$ obtiene 0,229 ms frente a 0,318 ms con $16\times16$. La configuración mayor escribe y devuelve 1 MiB y tarda 0,620 ms. Conviene comparar filas con el mismo número de enteros para estudiar el reparto de los hilos: en las demás también cambia la cantidad de trabajo.
+
+\textbf{b) Memoria compartida.} El kernel declara un vector dinámico de enteros. Cada bloque dispone de su propia copia y cada hilo usa solo la posición correspondiente a su índice local. En 2D la reserva original de $B_x B_y\,\mathrm{sizeof(int)}$ es correcta. Por ejemplo, $16\times16$ hilos usan 1024 bytes por bloque. La reserva se indica en el tercer argumento del lanzamiento. El límite de 16 KiB definido en el ejemplo es una cota del programa; el dispositivo informa de 48 KiB por bloque.
+
+\textbf{c) Sincronización.} La primera barrera separa la carga en memoria compartida de la suma. El hilo que lee una posición es el mismo que acaba de escribirla. La segunda barrera separa esa suma de la escritura en memoria global y vuelve a ocurrir lo mismo. Por tanto, en este kernel se pueden eliminar ambas por separado o a la vez. Si la suma leyera el dato de un vecino, habría que volver a comprobar la dependencia entre la escritura y la lectura.
+
+\textbf{d) Bloques tridimensionales.} Hemos mantenido el grid bidimensional del ejemplo y añadido al bloque una profundidad \texttt{--bsz}, cuyo valor por defecto es 1. En el host se amplían el número de elementos, la reserva de memoria compartida y las dimensiones del lanzamiento. Comprobamos las dimensiones y el número total de hilos con los límites de la tarjeta.
+\begin{lstlisting}[style=EstiloC]
+int block_size = dim_block_x * dim_block_y * dim_block_z;
+// Tras comprobar que los indices caben en un int:
+nPos = (long)dim_grid_x * dim_grid_y * block_size;
+nBytes = nPos * sizeof(int);
+dim3 block(dim_block_x, dim_block_y, dim_block_z);
+shared_mem_size = block.x * block.y * block.z * sizeof(int);
+foo<<<grid, block, shared_mem_size>>>(gid_d);
+\end{lstlisting}
+En el kernel cada plano contiene $B_x B_y$ posiciones. El desplazamiento del plano evita que dos hilos con las mismas coordenadas $x,y$ y distinta $z$ escriban sobre el mismo entero.
+\begin{lstlisting}[style=EstiloC]
+int blockSize = blockDim.x * blockDim.y * blockDim.z;
+int tidb = threadIdx.x + blockDim.x * (threadIdx.y + blockDim.y * threadIdx.z);
+int tidg = (blockIdx.y * gridDim.x * blockSize + blockIdx.x * blockSize + tidb);
+\end{lstlisting}
+En el original, \texttt{assert(gid\_h[i] += esperado)} suma el valor esperado y comprueba si el resultado es distinto de cero. Incluso una posición sin escribir podría pasar esa prueba. Para validar el cambio 3D hemos comparado cada posición con su resultado esperado y hacemos fallar el programa en la primera diferencia. También comprobamos los errores de lanzamiento y sincronización.
+\begin{lstlisting}[style=EstiloC]
+if (gid_h[i] != i + const_h[i % CT_MEM_SIZE]) {
+    fprintf(stderr, "Incorrect result at index %d\n", i);
+    return EXIT_FAILURE;
+}
+\end{lstlisting}
+\begin{table}[htbp]\centering
+\begin{tabular}{lrrrr}\toprule
+Bloque & Hilos/bloque & Enteros & Bytes/bloque & Media (ms)\\\midrule
+$8\times8\times1$ & 64 & 16\,384 & 256 & 0,183\\
+$8\times4\times2$ & 64 & 16\,384 & 256 & 0,188\\
+$4\times4\times4$ & 64 & 16\,384 & 256 & 0,191\\
+$2\times4\times8$ & 64 & 16\,384 & 256 & 0,259\\
+$3\times5\times7$ & 105 & 26\,880 & 420 & 0,241\\\bottomrule
+\end{tabular}\caption{Versión 3D con grid de $16\times16$. Todas las configuraciones pasaron la comprobación en sus tres ejecuciones.}\end{table}
+
+Las cuatro primeras formas recorren los mismos 16\,384 enteros y reservan los mismos 256 bytes por bloque. Cambia la correspondencia entre las coordenadas del hilo y su índice lineal. Con $3\times5\times7$ también se comprueban tres dimensiones desiguales. Finalmente, repetimos tres veces la invocación original con grid $4\times4$, bloque $2\times2$ y sin indicar profundidad. Se verificaron los 64 resultados en las tres ejecuciones.
+
+
+Para reproducir el caso cúbico, desde el directorio \texttt{cudaTemplate} en este equipo se pueden usar las siguientes órdenes. La compilación selecciona la capacidad 7.5 sin editar el Makefile.
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize,frame=single,breaklines=true]
+make FILE=cudaTemplate NVCC_FLAGS="-m64 -arch=sm_75"
+./cudaTemplate --gsx=16 --gsy=16 --bsx=4 --bsy=4 --bsz=4
+\end{lstlisting}

@@ -1,0 +1,7 @@
+memoria,tipo,media_GBs
+fijada,Device to Device,116.217
+fijada,Device to Host,6.124
+fijada,Host to Device,6.150
+paginable,Device to Device,115.862
+paginable,Device to Host,3.547
+paginable,Host to Device,3.805

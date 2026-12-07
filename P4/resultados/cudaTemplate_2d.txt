@@ -1,0 +1,150 @@
+Running configuration: 	 64 threads
+			 grid of 4 x 4
+			 blocks of 2 x 2 threads (4 threads with 16 bytes of shared memory per block)
+Processing Time: 0.2867 (ms)
+PASSED
+Running configuration: 	 256 threads
+			 grid of 8 x 8
+			 blocks of 2 x 2 threads (4 threads with 16 bytes of shared memory per block)
+Processing Time: 0.2670 (ms)
+PASSED
+Running configuration: 	 1024 threads
+			 grid of 8 x 8
+			 blocks of 4 x 4 threads (16 threads with 64 bytes of shared memory per block)
+Processing Time: 0.1769 (ms)
+PASSED
+Running configuration: 	 1024 threads
+			 grid of 16 x 16
+			 blocks of 2 x 2 threads (4 threads with 16 bytes of shared memory per block)
+Processing Time: 0.2095 (ms)
+PASSED
+Running configuration: 	 4096 threads
+			 grid of 16 x 16
+			 blocks of 4 x 4 threads (16 threads with 64 bytes of shared memory per block)
+Processing Time: 0.1620 (ms)
+PASSED
+Running configuration: 	 16384 threads
+			 grid of 16 x 16
+			 blocks of 8 x 8 threads (64 threads with 256 bytes of shared memory per block)
+Processing Time: 0.3885 (ms)
+PASSED
+Running configuration: 	 4096 threads
+			 grid of 32 x 32
+			 blocks of 2 x 2 threads (4 threads with 16 bytes of shared memory per block)
+Processing Time: 0.1709 (ms)
+PASSED
+Running configuration: 	 16384 threads
+			 grid of 32 x 32
+			 blocks of 4 x 4 threads (16 threads with 64 bytes of shared memory per block)
+Processing Time: 0.1948 (ms)
+PASSED
+Running configuration: 	 65536 threads
+			 grid of 32 x 32
+			 blocks of 8 x 8 threads (64 threads with 256 bytes of shared memory per block)
+Processing Time: 0.2386 (ms)
+PASSED
+Running configuration: 	 262144 threads
+			 grid of 32 x 32
+			 blocks of 16 x 16 threads (256 threads with 1024 bytes of shared memory per block)
+Processing Time: 0.5501 (ms)
+PASSED
+Running configuration: 	 64 threads
+			 grid of 4 x 4
+			 blocks of 2 x 2 threads (4 threads with 16 bytes of shared memory per block)
+Processing Time: 0.2075 (ms)
+PASSED
+Running configuration: 	 256 threads
+			 grid of 8 x 8
+			 blocks of 2 x 2 threads (4 threads with 16 bytes of shared memory per block)
+Processing Time: 0.2480 (ms)
+PASSED
+Running configuration: 	 1024 threads
+			 grid of 8 x 8
+			 blocks of 4 x 4 threads (16 threads with 64 bytes of shared memory per block)
+Processing Time: 0.1666 (ms)
+PASSED
+Running configuration: 	 1024 threads
+			 grid of 16 x 16
+			 blocks of 2 x 2 threads (4 threads with 16 bytes of shared memory per block)
+Processing Time: 0.1820 (ms)
+PASSED
+Running configuration: 	 4096 threads
+			 grid of 16 x 16
+			 blocks of 4 x 4 threads (16 threads with 64 bytes of shared memory per block)
+Processing Time: 0.2314 (ms)
+PASSED
+Running configuration: 	 16384 threads
+			 grid of 16 x 16
+			 blocks of 8 x 8 threads (64 threads with 256 bytes of shared memory per block)
+Processing Time: 0.2156 (ms)
+PASSED
+Running configuration: 	 4096 threads
+			 grid of 32 x 32
+			 blocks of 2 x 2 threads (4 threads with 16 bytes of shared memory per block)
+Processing Time: 0.1945 (ms)
+PASSED
+Running configuration: 	 16384 threads
+			 grid of 32 x 32
+			 blocks of 4 x 4 threads (16 threads with 64 bytes of shared memory per block)
+Processing Time: 0.2630 (ms)
+PASSED
+Running configuration: 	 65536 threads
+			 grid of 32 x 32
+			 blocks of 8 x 8 threads (64 threads with 256 bytes of shared memory per block)
+Processing Time: 0.3206 (ms)
+PASSED
+Running configuration: 	 262144 threads
+			 grid of 32 x 32
+			 blocks of 16 x 16 threads (256 threads with 1024 bytes of shared memory per block)
+Processing Time: 0.5023 (ms)
+PASSED
+Running configuration: 	 64 threads
+			 grid of 4 x 4
+			 blocks of 2 x 2 threads (4 threads with 16 bytes of shared memory per block)
+Processing Time: 0.1836 (ms)
+PASSED
+Running configuration: 	 256 threads
+			 grid of 8 x 8
+			 blocks of 2 x 2 threads (4 threads with 16 bytes of shared memory per block)
+Processing Time: 0.2412 (ms)
+PASSED
+Running configuration: 	 1024 threads
+			 grid of 8 x 8
+			 blocks of 4 x 4 threads (16 threads with 64 bytes of shared memory per block)
+Processing Time: 0.2893 (ms)
+PASSED
+Running configuration: 	 1024 threads
+			 grid of 16 x 16
+			 blocks of 2 x 2 threads (4 threads with 16 bytes of shared memory per block)
+Processing Time: 0.2142 (ms)
+PASSED
+Running configuration: 	 4096 threads
+			 grid of 16 x 16
+			 blocks of 4 x 4 threads (16 threads with 64 bytes of shared memory per block)
+Processing Time: 0.1792 (ms)
+PASSED
+Running configuration: 	 16384 threads
+			 grid of 16 x 16
+			 blocks of 8 x 8 threads (64 threads with 256 bytes of shared memory per block)
+Processing Time: 0.3487 (ms)
+PASSED
+Running configuration: 	 4096 threads
+			 grid of 32 x 32
+			 blocks of 2 x 2 threads (4 threads with 16 bytes of shared memory per block)
+Processing Time: 0.2392 (ms)
+PASSED
+Running configuration: 	 16384 threads
+			 grid of 32 x 32
+			 blocks of 4 x 4 threads (16 threads with 64 bytes of shared memory per block)
+Processing Time: 0.2304 (ms)
+PASSED
+Running configuration: 	 65536 threads
+			 grid of 32 x 32
+			 blocks of 8 x 8 threads (64 threads with 256 bytes of shared memory per block)
+Processing Time: 0.2551 (ms)
+PASSED
+Running configuration: 	 262144 threads
+			 grid of 32 x 32
+			 blocks of 16 x 16 threads (256 threads with 1024 bytes of shared memory per block)
+Processing Time: 0.8081 (ms)
+PASSED

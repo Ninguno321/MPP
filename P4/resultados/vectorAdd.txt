@@ -1,0 +1,756 @@
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 6250 blocks of 16 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 5.7622 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 3125 blocks of 32 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 4.8086 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 2084 blocks of 48 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 4.7251 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 1563 blocks of 64 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 4.8591 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 1000 blocks of 100 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 5.7161 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 782 blocks of 128 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 4.7509 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 391 blocks of 256 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 5.4979 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 196 blocks of 512 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 3.6499 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 98 blocks of 1024 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 4.1817 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 62500 blocks of 16 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 7.0682 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 31250 blocks of 32 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 9.3017 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 20834 blocks of 48 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 8.4085 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 15625 blocks of 64 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 8.0854 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 10000 blocks of 100 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 8.3722 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 7813 blocks of 128 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 9.0676 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 3907 blocks of 256 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 8.1931 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 1954 blocks of 512 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 6.9875 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 977 blocks of 1024 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 8.1197 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 625000 blocks of 16 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 49.0715 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 312500 blocks of 32 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 40.0260 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 208334 blocks of 48 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 37.7162 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 156250 blocks of 64 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 45.2535 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 100000 blocks of 100 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 38.7377 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 78125 blocks of 128 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 41.1022 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 39063 blocks of 256 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 42.5024 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 19532 blocks of 512 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 40.0024 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 9766 blocks of 1024 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 38.0705 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 3125000 blocks of 16 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 237.9884 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 1562500 blocks of 32 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 211.1484 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 1041667 blocks of 48 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 206.2695 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 781250 blocks of 64 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 163.4177 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 500000 blocks of 100 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 194.7780 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 390625 blocks of 128 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 166.6228 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 195313 blocks of 256 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 202.7299 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 97657 blocks of 512 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 180.9674 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 48829 blocks of 1024 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 208.6358 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 6250 blocks of 16 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 4.4655 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 3125 blocks of 32 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 3.1199 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 2084 blocks of 48 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 5.0499 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 1563 blocks of 64 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 4.8656 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 1000 blocks of 100 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 5.7852 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 782 blocks of 128 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 3.8632 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 391 blocks of 256 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 4.4988 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 196 blocks of 512 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 3.9838 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 98 blocks of 1024 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 4.0845 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 62500 blocks of 16 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 8.3199 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 31250 blocks of 32 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 8.9741 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 20834 blocks of 48 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 8.0628 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 15625 blocks of 64 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 7.6134 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 10000 blocks of 100 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 8.2801 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 7813 blocks of 128 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 8.2249 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 3907 blocks of 256 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 8.2535 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 1954 blocks of 512 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 7.2708 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 977 blocks of 1024 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 7.8455 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 625000 blocks of 16 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 48.2526 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 312500 blocks of 32 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 41.1798 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 208334 blocks of 48 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 38.8610 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 156250 blocks of 64 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 55.0878 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 100000 blocks of 100 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 38.4063 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 78125 blocks of 128 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 38.4610 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 39063 blocks of 256 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 44.4935 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 19532 blocks of 512 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 40.6601 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 9766 blocks of 1024 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 38.3447 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 3125000 blocks of 16 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 228.5535 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 1562500 blocks of 32 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 176.8973 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 1041667 blocks of 48 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 193.5875 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 781250 blocks of 64 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 164.8416 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 500000 blocks of 100 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 195.2204 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 390625 blocks of 128 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 169.8916 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 195313 blocks of 256 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 212.4067 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 97657 blocks of 512 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 215.8219 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 48829 blocks of 1024 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 165.4154 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 6250 blocks of 16 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 4.6141 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 3125 blocks of 32 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 21.5903 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 2084 blocks of 48 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 8.7515 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 1563 blocks of 64 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 5.4436 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 1000 blocks of 100 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 4.8229 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 782 blocks of 128 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 4.5947 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 391 blocks of 256 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 4.6536 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 196 blocks of 512 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 5.9375 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 100000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 98 blocks of 1024 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 5.0222 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 62500 blocks of 16 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 9.5904 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 31250 blocks of 32 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 7.5326 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 20834 blocks of 48 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 7.6023 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 15625 blocks of 64 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 9.3387 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 10000 blocks of 100 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 9.4448 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 7813 blocks of 128 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 7.4060 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 3907 blocks of 256 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 8.2338 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 1954 blocks of 512 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 7.8357 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 1000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 977 blocks of 1024 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 7.9159 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 625000 blocks of 16 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 53.6645 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 312500 blocks of 32 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 46.6794 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 208334 blocks of 48 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 37.9220 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 156250 blocks of 64 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 40.1072 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 100000 blocks of 100 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 46.3787 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 78125 blocks of 128 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 41.3507 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 39063 blocks of 256 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 40.6236 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 19532 blocks of 512 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 47.4371 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 10000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 9766 blocks of 1024 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 38.7629 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 3125000 blocks of 16 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 219.1609 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 1562500 blocks of 32 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 174.5132 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 1041667 blocks of 48 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 188.4627 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 781250 blocks of 64 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 176.6477 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 500000 blocks of 100 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 204.1489 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 390625 blocks of 128 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 223.7408 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 195313 blocks of 256 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 219.6803 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 97657 blocks of 512 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 169.4709 (ms)
+Test PASSED!!
+Done
+[Vector Addition of 50000000 Elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 48829 blocks of 1024 threads
+Copy output data from the CUDA device to the host memory
+Elapsed Time: 221.2014 (ms)
+Test PASSED!!
+Done
